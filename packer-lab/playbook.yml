@@ -1,0 +1,15 @@
+---
+- name: Configure Golden AMI
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Enable Nginx at startup
+      ansible.builtin.systemd:
+        name: nginx
+        enabled: true

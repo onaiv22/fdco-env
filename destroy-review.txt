@@ -1,0 +1,1579 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # aws_directory_service_directory.ad_connector will be destroyed
+  - resource "aws_directory_service_directory" "ad_connector" {
+      - access_url                           = "d-9c67b413e4.awsapps.com" -> null
+      - alias                                = "d-9c67b413e4" -> null
+      - desired_number_of_domain_controllers = 0 -> null
+      - dns_ip_addresses                     = [
+          - "10.20.1.171",
+          - "10.20.2.59",
+        ] -> null
+      - enable_directory_data_access         = false -> null
+      - enable_sso                           = false -> null
+      - id                                   = "d-9c67b413e4" -> null
+      - name                                 = "lab.fdco.internal" -> null
+      - password                             = (sensitive value) -> null
+      - region                               = "eu-west-2" -> null
+      - security_group_id                    = "sg-0f37dd373163cb69d" -> null
+      - short_name                           = "lab" -> null
+      - size                                 = "Small" -> null
+      - tags                                 = {
+          - "Component" = "ad-connector"
+          - "Name"      = "fdco-operations-ad-connector"
+          - "VPC"       = "operations"
+        } -> null
+      - tags_all                             = {
+          - "Component"   = "ad-connector"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-ad-connector"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "operations"
+        } -> null
+      - type                                 = "ADConnector" -> null
+        # (2 unchanged attributes hidden)
+
+      - connect_settings {
+          - availability_zones = [
+              - "eu-west-2a",
+              - "eu-west-2b",
+            ] -> null
+          - connect_ips        = [
+              - "10.20.1.171",
+              - "10.20.2.59",
+            ] -> null
+          - customer_dns_ips   = [
+              - "10.20.1.197",
+              - "10.20.2.77",
+            ] -> null
+          - customer_username  = "Admin" -> null
+          - subnet_ids         = [
+              - "subnet-038fc309fd6c7b577",
+              - "subnet-0635e6a6ded956d18",
+            ] -> null
+          - vpc_id             = "vpc-0b0eed4645db5d6bf" -> null
+        }
+    }
+
+  # aws_directory_service_directory.managed_ad will be destroyed
+  - resource "aws_directory_service_directory" "managed_ad" {
+      - access_url                           = "d-9c67b41e39.awsapps.com" -> null
+      - alias                                = "d-9c67b41e39" -> null
+      - desired_number_of_domain_controllers = 2 -> null
+      - dns_ip_addresses                     = [
+          - "10.20.1.197",
+          - "10.20.2.77",
+        ] -> null
+      - edition                              = "Standard" -> null
+      - enable_directory_data_access         = false -> null
+      - enable_sso                           = false -> null
+      - id                                   = "d-9c67b41e39" -> null
+      - name                                 = "lab.fdco.internal" -> null
+      - password                             = (sensitive value) -> null
+      - region                               = "eu-west-2" -> null
+      - security_group_id                    = "sg-03a8c54bc0331b2a0" -> null
+      - short_name                           = "FDCO" -> null
+      - size                                 = "Small" -> null
+      - tags                                 = {
+          - "Component" = "active-directory"
+          - "Name"      = "fdco-operations-managed-ad"
+          - "VPC"       = "operations"
+        } -> null
+      - tags_all                             = {
+          - "Component"   = "active-directory"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-managed-ad"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "operations"
+        } -> null
+      - type                                 = "MicrosoftAD" -> null
+        # (1 unchanged attribute hidden)
+
+      - vpc_settings {
+          - availability_zones = [
+              - "eu-west-2a",
+              - "eu-west-2b",
+            ] -> null
+          - subnet_ids         = [
+              - "subnet-038fc309fd6c7b577",
+              - "subnet-0635e6a6ded956d18",
+            ] -> null
+          - vpc_id             = "vpc-0b0eed4645db5d6bf" -> null
+        }
+    }
+
+  # aws_ec2_transit_gateway.main will be destroyed
+  - resource "aws_ec2_transit_gateway" "main" {
+      - amazon_side_asn                    = 64512 -> null
+      - arn                                = "arn:aws:ec2:eu-west-2:520728855677:transit-gateway/tgw-0901b7f583af562fa" -> null
+      - association_default_route_table_id = "tgw-rtb-0f54585c271372d08" -> null
+      - auto_accept_shared_attachments     = "disable" -> null
+      - default_route_table_association    = "enable" -> null
+      - default_route_table_propagation    = "enable" -> null
+      - description                        = "Central Transit Gateway for FCDO Platform Lab" -> null
+      - dns_support                        = "enable" -> null
+      - encryption_support                 = "disable" -> null
+      - id                                 = "tgw-0901b7f583af562fa" -> null
+      - multicast_support                  = "disable" -> null
+      - owner_id                           = "520728855677" -> null
+      - propagation_default_route_table_id = "tgw-rtb-0f54585c271372d08" -> null
+      - region                             = "eu-west-2" -> null
+      - security_group_referencing_support = "disable" -> null
+      - tags                               = {
+          - "Component" = "networking"
+          - "Name"      = "fdco-central-transit-gateway"
+        } -> null
+      - tags_all                           = {
+          - "Component"   = "networking"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-central-transit-gateway"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - transit_gateway_cidr_blocks        = [] -> null
+      - vpn_ecmp_support                   = "enable" -> null
+    }
+
+  # aws_ec2_transit_gateway_route.default_to_transit will be destroyed
+  - resource "aws_ec2_transit_gateway_route" "default_to_transit" {
+      - blackhole                      = false -> null
+      - destination_cidr_block         = "0.0.0.0/0" -> null
+      - id                             = "tgw-rtb-0f54585c271372d08_0.0.0.0/0" -> null
+      - region                         = "eu-west-2" -> null
+      - transit_gateway_attachment_id  = "tgw-attach-0159beb5b7cdcbb06" -> null
+      - transit_gateway_route_table_id = "tgw-rtb-0f54585c271372d08" -> null
+    }
+
+  # aws_ec2_transit_gateway_vpc_attachment.applications will be destroyed
+  - resource "aws_ec2_transit_gateway_vpc_attachment" "applications" {
+      - appliance_mode_support                          = "disable" -> null
+      - arn                                             = "arn:aws:ec2:eu-west-2:520728855677:transit-gateway-attachment/tgw-attach-0bda568ffec6b405d" -> null
+      - dns_support                                     = "enable" -> null
+      - id                                              = "tgw-attach-0bda568ffec6b405d" -> null
+      - ipv6_support                                    = "disable" -> null
+      - region                                          = "eu-west-2" -> null
+      - security_group_referencing_support              = "enable" -> null
+      - subnet_ids                                      = [
+          - "subnet-01101f822784955a4",
+          - "subnet-0ca39a8a171b4dcef",
+        ] -> null
+      - tags                                            = {
+          - "Component" = "networking"
+          - "Name"      = "fdco-applications-vpc-tgw-attachment"
+          - "VPC"       = "applications"
+        } -> null
+      - tags_all                                        = {
+          - "Component"   = "networking"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-applications-vpc-tgw-attachment"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "applications"
+        } -> null
+      - transit_gateway_default_route_table_association = true -> null
+      - transit_gateway_default_route_table_propagation = true -> null
+      - transit_gateway_id                              = "tgw-0901b7f583af562fa" -> null
+      - vpc_id                                          = "vpc-0ce32ea2191a0df32" -> null
+      - vpc_owner_id                                    = "520728855677" -> null
+    }
+
+  # aws_ec2_transit_gateway_vpc_attachment.operations will be destroyed
+  - resource "aws_ec2_transit_gateway_vpc_attachment" "operations" {
+      - appliance_mode_support                          = "disable" -> null
+      - arn                                             = "arn:aws:ec2:eu-west-2:520728855677:transit-gateway-attachment/tgw-attach-0a27c2314a85cd3b1" -> null
+      - dns_support                                     = "enable" -> null
+      - id                                              = "tgw-attach-0a27c2314a85cd3b1" -> null
+      - ipv6_support                                    = "disable" -> null
+      - region                                          = "eu-west-2" -> null
+      - security_group_referencing_support              = "enable" -> null
+      - subnet_ids                                      = [
+          - "subnet-038fc309fd6c7b577",
+          - "subnet-0635e6a6ded956d18",
+        ] -> null
+      - tags                                            = {
+          - "Component" = "networking"
+          - "Name"      = "fdco-operations-vpc-tgw-attachment"
+          - "VPC"       = "operations"
+        } -> null
+      - tags_all                                        = {
+          - "Component"   = "networking"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-vpc-tgw-attachment"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "operations"
+        } -> null
+      - transit_gateway_default_route_table_association = true -> null
+      - transit_gateway_default_route_table_propagation = true -> null
+      - transit_gateway_id                              = "tgw-0901b7f583af562fa" -> null
+      - vpc_id                                          = "vpc-0b0eed4645db5d6bf" -> null
+      - vpc_owner_id                                    = "520728855677" -> null
+    }
+
+  # aws_ec2_transit_gateway_vpc_attachment.transit will be destroyed
+  - resource "aws_ec2_transit_gateway_vpc_attachment" "transit" {
+      - appliance_mode_support                          = "disable" -> null
+      - arn                                             = "arn:aws:ec2:eu-west-2:520728855677:transit-gateway-attachment/tgw-attach-0159beb5b7cdcbb06" -> null
+      - dns_support                                     = "enable" -> null
+      - id                                              = "tgw-attach-0159beb5b7cdcbb06" -> null
+      - ipv6_support                                    = "disable" -> null
+      - region                                          = "eu-west-2" -> null
+      - security_group_referencing_support              = "enable" -> null
+      - subnet_ids                                      = [
+          - "subnet-0f3af64e235ebda0a",
+        ] -> null
+      - tags                                            = {
+          - "Component" = "networking"
+          - "Name"      = "fdco-transit-vpc-tgw-attachment"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all                                        = {
+          - "Component"   = "networking"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-vpc-tgw-attachment"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+      - transit_gateway_default_route_table_association = true -> null
+      - transit_gateway_default_route_table_propagation = true -> null
+      - transit_gateway_id                              = "tgw-0901b7f583af562fa" -> null
+      - vpc_id                                          = "vpc-02f164f578a5b27e2" -> null
+      - vpc_owner_id                                    = "520728855677" -> null
+    }
+
+  # aws_eip.transit_nat will be destroyed
+  - resource "aws_eip" "transit_nat" {
+      - allocation_id            = "eipalloc-0a5e72f38c60c5d25" -> null
+      - arn                      = "arn:aws:ec2:eu-west-2:520728855677:elastic-ip/eipalloc-0a5e72f38c60c5d25" -> null
+      - association_id           = "eipassoc-05c26190ad110520b" -> null
+      - domain                   = "vpc" -> null
+      - id                       = "eipalloc-0a5e72f38c60c5d25" -> null
+      - network_border_group     = "eu-west-2" -> null
+      - network_interface        = "eni-052dc8d93c23901b9" -> null
+      - private_dns              = "ip-10-100-1-4.eu-west-2.compute.internal" -> null
+      - private_ip               = "10.100.1.4" -> null
+      - public_dns               = "ec2-13-135-192-64.eu-west-2.compute.amazonaws.com" -> null
+      - public_ip                = "13.135.192.64" -> null
+      - public_ipv4_pool         = "amazon" -> null
+      - region                   = "eu-west-2" -> null
+      - tags                     = {
+          - "Component" = "egress"
+          - "Name"      = "fdco-transit-nat-eip-a"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all                 = {
+          - "Component"   = "egress"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-nat-eip-a"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+        # (6 unchanged attributes hidden)
+    }
+
+  # aws_iam_instance_profile.applications_test_ssm will be destroyed
+  - resource "aws_iam_instance_profile" "applications_test_ssm" {
+      - arn         = "arn:aws:iam::520728855677:instance-profile/fdco-applications-test-ssm-profile" -> null
+      - create_date = "2026-10-15T14:03:31Z" -> null
+      - id          = "fdco-applications-test-ssm-profile" -> null
+      - name        = "fdco-applications-test-ssm-profile" -> null
+      - path        = "/" -> null
+      - role        = "fdco-applications-test-ssm-role" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - unique_id   = "AIPAXSPO3YR6RI2YG7GKO" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_instance_profile.windows_ssm will be destroyed
+  - resource "aws_iam_instance_profile" "windows_ssm" {
+      - arn         = "arn:aws:iam::520728855677:instance-profile/fdco-windows-ssm-profile" -> null
+      - create_date = "2026-10-15T07:02:26Z" -> null
+      - id          = "fdco-windows-ssm-profile" -> null
+      - name        = "fdco-windows-ssm-profile" -> null
+      - path        = "/" -> null
+      - role        = "fdco-windows-ssm-role" -> null
+      - tags        = {} -> null
+      - tags_all    = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - unique_id   = "AIPAXSPO3YR67WNRKBPCC" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_iam_role.applications_test_ssm will be destroyed
+  - resource "aws_iam_role" "applications_test_ssm" {
+      - arn                   = "arn:aws:iam::520728855677:role/fdco-applications-test-ssm-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-10-15T14:03:30Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "fdco-applications-test-ssm-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "fdco-applications-test-ssm-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - unique_id             = "AROAXSPO3YR6RF3QWNDWQ" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.windows_ssm will be destroyed
+  - resource "aws_iam_role" "windows_ssm" {
+      - arn                   = "arn:aws:iam::520728855677:role/fdco-windows-ssm-role" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "ec2.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-10-15T07:02:25Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "fdco-windows-ssm-role" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "fdco-windows-ssm-role" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - unique_id             = "AROAXSPO3YR6T7B7EYN4T" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role.workspaces_default will be destroyed
+  - resource "aws_iam_role" "workspaces_default" {
+      - arn                   = "arn:aws:iam::520728855677:role/workspaces_DefaultRole" -> null
+      - assume_role_policy    = jsonencode(
+            {
+              - Statement = [
+                  - {
+                      - Action    = "sts:AssumeRole"
+                      - Effect    = "Allow"
+                      - Principal = {
+                          - Service = "workspaces.amazonaws.com"
+                        }
+                    },
+                ]
+              - Version   = "2012-10-17"
+            }
+        ) -> null
+      - create_date           = "2026-10-15T06:07:24Z" -> null
+      - force_detach_policies = false -> null
+      - id                    = "workspaces_DefaultRole" -> null
+      - managed_policy_arns   = [
+          - "arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess",
+          - "arn:aws:iam::aws:policy/AmazonWorkSpacesServiceAccess",
+        ] -> null
+      - max_session_duration  = 3600 -> null
+      - name                  = "workspaces_DefaultRole" -> null
+      - path                  = "/" -> null
+      - tags                  = {} -> null
+      - tags_all              = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - unique_id             = "AROAXSPO3YR64TLF3FXCX" -> null
+        # (3 unchanged attributes hidden)
+    }
+
+  # aws_iam_role_policy_attachment.applications_test_ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "applications_test_ssm" {
+      - id         = "fdco-applications-test-ssm-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "fdco-applications-test-ssm-role" -> null
+    }
+
+  # aws_iam_role_policy_attachment.windows_ssm will be destroyed
+  - resource "aws_iam_role_policy_attachment" "windows_ssm" {
+      - id         = "fdco-windows-ssm-role/arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore" -> null
+      - role       = "fdco-windows-ssm-role" -> null
+    }
+
+  # aws_iam_role_policy_attachment.workspaces_self_service will be destroyed
+  - resource "aws_iam_role_policy_attachment" "workspaces_self_service" {
+      - id         = "workspaces_DefaultRole/arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess" -> null
+      - role       = "workspaces_DefaultRole" -> null
+    }
+
+  # aws_iam_role_policy_attachment.workspaces_service_access will be destroyed
+  - resource "aws_iam_role_policy_attachment" "workspaces_service_access" {
+      - id         = "workspaces_DefaultRole/arn:aws:iam::aws:policy/AmazonWorkSpacesServiceAccess" -> null
+      - policy_arn = "arn:aws:iam::aws:policy/AmazonWorkSpacesServiceAccess" -> null
+      - role       = "workspaces_DefaultRole" -> null
+    }
+
+  # aws_instance.applications_test will be destroyed
+  - resource "aws_instance" "applications_test" {
+      - ami                                  = "ami-0a512f2a5e953a7cd" -> null
+      - arn                                  = "arn:aws:ec2:eu-west-2:520728855677:instance/i-05ca51b2135fe790d" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "eu-west-2a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "fdco-applications-test-ssm-profile" -> null
+      - id                                   = "i-05ca51b2135fe790d" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.micro" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0b76b4b3fda736b5d" -> null
+      - private_dns                          = "ip-10-0-6-79.eu-west-2.compute.internal" -> null
+      - private_ip                           = "10.0.6.79" -> null
+      - region                               = "eu-west-2" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0ca39a8a171b4dcef" -> null
+      - tags                                 = {
+          - "Name" = "fdco-applications-test"
+          - "Role" = "TransitGatewayConnectivityTest"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-applications-test"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "Role"        = "TransitGatewayConnectivityTest"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data                            = <<-EOT
+            #!/bin/bash
+            mkdir -p /opt/fdco-test
+            echo "Hello from Applications VPC via Transit Gateway" > /opt/fdco-test/index.html
+            
+            cat > /etc/systemd/system/fdco-test.service <<'SERVICE'
+            [Unit]
+            Description=FCDO HTTP connectivity test
+            After=network.target
+            
+            [Service]
+            Type=simple
+            ExecStart=/usr/bin/python3 -m http.server 8080 --bind 0.0.0.0 --directory /opt/fdco-test
+            Restart=always
+            
+            [Install]
+            WantedBy=multi-user.target
+            SERVICE
+            
+            systemctl daemon-reload
+            systemctl enable --now fdco-test.service
+        EOT -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-0f160493ac35091ec",
+        ] -> null
+        # (10 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 2 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0b76b4b3fda736b5d" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/xvda" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:eu-west-2:520728855677:key/dc1931b2-6023-40e6-aa20-d74ef99349f3" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Environment" = "lab"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "PlatformEngineering"
+              - "Project"     = "fdco-platform-lab"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-07ae77f003dd17aa9" -> null
+          - volume_size           = 10 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_instance.windows_admin will be destroyed
+  - resource "aws_instance" "windows_admin" {
+      - ami                                  = "ami-0f8292b0be10bc733" -> null
+      - arn                                  = "arn:aws:ec2:eu-west-2:520728855677:instance/i-034a17354aa370d8b" -> null
+      - associate_public_ip_address          = false -> null
+      - availability_zone                    = "eu-west-2a" -> null
+      - disable_api_stop                     = false -> null
+      - disable_api_termination              = false -> null
+      - ebs_optimized                        = false -> null
+      - force_destroy                        = false -> null
+      - get_password_data                    = false -> null
+      - hibernation                          = false -> null
+      - iam_instance_profile                 = "fdco-windows-ssm-profile" -> null
+      - id                                   = "i-034a17354aa370d8b" -> null
+      - instance_initiated_shutdown_behavior = "stop" -> null
+      - instance_state                       = "running" -> null
+      - instance_type                        = "t3.small" -> null
+      - ipv6_address_count                   = 0 -> null
+      - ipv6_addresses                       = [] -> null
+      - monitoring                           = false -> null
+      - placement_partition_number           = 0 -> null
+      - primary_network_interface_id         = "eni-0258370e691bff421" -> null
+      - private_dns                          = "ip-10-20-1-199.eu-west-2.compute.internal" -> null
+      - private_ip                           = "10.20.1.199" -> null
+      - region                               = "eu-west-2" -> null
+      - secondary_private_ips                = [] -> null
+      - security_groups                      = [] -> null
+      - source_dest_check                    = true -> null
+      - subnet_id                            = "subnet-0635e6a6ded956d18" -> null
+      - tags                                 = {
+          - "Name" = "fdco-windows-admin"
+          - "Role" = "ActiveDirectoryAdministration"
+        } -> null
+      - tags_all                             = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-windows-admin"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "Role"        = "ActiveDirectoryAdministration"
+        } -> null
+      - tenancy                              = "default" -> null
+      - user_data_replace_on_change          = false -> null
+      - vpc_security_group_ids               = [
+          - "sg-01bb1356a37506c6e",
+        ] -> null
+        # (10 unchanged attributes hidden)
+
+      - capacity_reservation_specification {
+          - capacity_reservation_preference = "open" -> null
+        }
+
+      - cpu_options {
+          - core_count            = 1 -> null
+          - threads_per_core      = 2 -> null
+            # (2 unchanged attributes hidden)
+        }
+
+      - credit_specification {
+          - cpu_credits = "unlimited" -> null
+        }
+
+      - enclave_options {
+          - enabled = false -> null
+        }
+
+      - maintenance_options {
+          - auto_recovery = "default" -> null
+        }
+
+      - metadata_options {
+          - http_endpoint               = "enabled" -> null
+          - http_protocol_ipv6          = "disabled" -> null
+          - http_put_response_hop_limit = 1 -> null
+          - http_tokens                 = "required" -> null
+          - instance_metadata_tags      = "disabled" -> null
+        }
+
+      - primary_network_interface {
+          - delete_on_termination = true -> null
+          - network_interface_id  = "eni-0258370e691bff421" -> null
+        }
+
+      - private_dns_name_options {
+          - enable_resource_name_dns_a_record    = false -> null
+          - enable_resource_name_dns_aaaa_record = false -> null
+          - hostname_type                        = "ip-name" -> null
+        }
+
+      - root_block_device {
+          - delete_on_termination = true -> null
+          - device_name           = "/dev/sda1" -> null
+          - encrypted             = true -> null
+          - iops                  = 3000 -> null
+          - kms_key_id            = "arn:aws:kms:eu-west-2:520728855677:key/dc1931b2-6023-40e6-aa20-d74ef99349f3" -> null
+          - tags                  = {} -> null
+          - tags_all              = {
+              - "Environment" = "lab"
+              - "ManagedBy"   = "Terraform"
+              - "Owner"       = "PlatformEngineering"
+              - "Project"     = "fdco-platform-lab"
+            } -> null
+          - throughput            = 125 -> null
+          - volume_id             = "vol-0016f2ed9cd0f0744" -> null
+          - volume_size           = 50 -> null
+          - volume_type           = "gp3" -> null
+        }
+    }
+
+  # aws_internet_gateway.transit will be destroyed
+  - resource "aws_internet_gateway" "transit" {
+      - arn      = "arn:aws:ec2:eu-west-2:520728855677:internet-gateway/igw-0fac839c1cffa5278" -> null
+      - id       = "igw-0fac839c1cffa5278" -> null
+      - owner_id = "520728855677" -> null
+      - region   = "eu-west-2" -> null
+      - tags     = {
+          - "Component" = "egress"
+          - "Name"      = "fdco-transit-internet-gateway"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all = {
+          - "Component"   = "egress"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-internet-gateway"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+      - vpc_id   = "vpc-02f164f578a5b27e2" -> null
+    }
+
+  # aws_nat_gateway.transit will be destroyed
+  - resource "aws_nat_gateway" "transit" {
+      - allocation_id                      = "eipalloc-0a5e72f38c60c5d25" -> null
+      - association_id                     = "eipassoc-05c26190ad110520b" -> null
+      - availability_mode                  = "zonal" -> null
+      - connectivity_type                  = "public" -> null
+      - id                                 = "nat-0c097baea50429320" -> null
+      - network_interface_id               = "eni-052dc8d93c23901b9" -> null
+      - private_ip                         = "10.100.1.4" -> null
+      - public_ip                          = "13.135.192.64" -> null
+      - region                             = "eu-west-2" -> null
+      - regional_nat_gateway_address       = [] -> null
+      - secondary_allocation_ids           = [] -> null
+      - secondary_private_ip_address_count = 0 -> null
+      - secondary_private_ip_addresses     = [] -> null
+      - subnet_id                          = "subnet-0ea5af54c43c8e141" -> null
+      - tags                               = {
+          - "Component" = "egress"
+          - "Name"      = "fdco-transit-nat-gateway-a"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all                           = {
+          - "Component"   = "egress"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-nat-gateway-a"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+      - vpc_id                             = "vpc-02f164f578a5b27e2" -> null
+    }
+
+  # aws_route.applications_to_transit will be destroyed
+  - resource "aws_route" "applications_to_transit" {
+      - destination_cidr_block      = "10.100.0.0/16" -> null
+      - id                          = "r-rtb-0c80bd8ee84a41b41373368074" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-0c80bd8ee84a41b41" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.eks_default_egress will be destroyed
+  - resource "aws_route" "eks_default_egress" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0c80bd8ee84a41b411080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-0c80bd8ee84a41b41" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.operations_default_egress will be destroyed
+  - resource "aws_route" "operations_default_egress" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-0f1c9902c6fa45b8f1080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-0f1c9902c6fa45b8f" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.operations_to_transit will be destroyed
+  - resource "aws_route" "operations_to_transit" {
+      - destination_cidr_block      = "10.100.0.0/16" -> null
+      - id                          = "r-rtb-0f1c9902c6fa45b8f373368074" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-0f1c9902c6fa45b8f" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.transit_public_internet will be destroyed
+  - resource "aws_route" "transit_public_internet" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - gateway_id                  = "igw-0fac839c1cffa5278" -> null
+      - id                          = "r-rtb-0c08ba871eff21b251080289494" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-0c08ba871eff21b25" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.transit_public_to_applications will be destroyed
+  - resource "aws_route" "transit_public_to_applications" {
+      - destination_cidr_block      = "10.0.0.0/16" -> null
+      - id                          = "r-rtb-0c08ba871eff21b25179966490" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-0c08ba871eff21b25" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.transit_public_to_operations will be destroyed
+  - resource "aws_route" "transit_public_to_operations" {
+      - destination_cidr_block      = "10.20.0.0/16" -> null
+      - id                          = "r-rtb-0c08ba871eff21b25662290444" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-0c08ba871eff21b25" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.transit_tgw_to_nat will be destroyed
+  - resource "aws_route" "transit_tgw_to_nat" {
+      - destination_cidr_block      = "0.0.0.0/0" -> null
+      - id                          = "r-rtb-05f84305e8cb6a1c91080289494" -> null
+      - nat_gateway_id              = "nat-0c097baea50429320" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-05f84305e8cb6a1c9" -> null
+      - state                       = "active" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.transit_to_applications will be destroyed
+  - resource "aws_route" "transit_to_applications" {
+      - destination_cidr_block      = "10.0.0.0/16" -> null
+      - id                          = "r-rtb-05f84305e8cb6a1c9179966490" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-05f84305e8cb6a1c9" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route.transit_to_operations will be destroyed
+  - resource "aws_route" "transit_to_operations" {
+      - destination_cidr_block      = "10.20.0.0/16" -> null
+      - id                          = "r-rtb-05f84305e8cb6a1c9662290444" -> null
+      - origin                      = "CreateRoute" -> null
+      - region                      = "eu-west-2" -> null
+      - route_table_id              = "rtb-05f84305e8cb6a1c9" -> null
+      - state                       = "active" -> null
+      - transit_gateway_id          = "tgw-0901b7f583af562fa" -> null
+        # (14 unchanged attributes hidden)
+    }
+
+  # aws_route_table.operations_private will be destroyed
+  - resource "aws_route_table" "operations_private" {
+      - arn              = "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-0f1c9902c6fa45b8f" -> null
+      - id               = "rtb-0f1c9902c6fa45b8f" -> null
+      - owner_id         = "520728855677" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-west-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+          - {
+              - cidr_block                 = "10.100.0.0/16"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Component" = "routing"
+          - "Name"      = "fdco-operations-private-rt-a"
+          - "VPC"       = "operations"
+        } -> null
+      - tags_all         = {
+          - "Component"   = "routing"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-private-rt-a"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "operations"
+        } -> null
+      - vpc_id           = "vpc-0b0eed4645db5d6bf" -> null
+    }
+
+  # aws_route_table.private will be destroyed
+  - resource "aws_route_table" "private" {
+      - arn              = "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-0c80bd8ee84a41b41" -> null
+      - id               = "rtb-0c80bd8ee84a41b41" -> null
+      - owner_id         = "520728855677" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-west-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+          - {
+              - cidr_block                 = "10.100.0.0/16"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Component" = "routing"
+          - "Name"      = "fdco-applications-private-rt"
+          - "VPC"       = "applications"
+        } -> null
+      - tags_all         = {
+          - "Component"   = "routing"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-applications-private-rt"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "applications"
+        } -> null
+      - vpc_id           = "vpc-0ce32ea2191a0df32" -> null
+    }
+
+  # aws_route_table.transit_public will be destroyed
+  - resource "aws_route_table" "transit_public" {
+      - arn              = "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-0c08ba871eff21b25" -> null
+      - id               = "rtb-0c08ba871eff21b25" -> null
+      - owner_id         = "520728855677" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-west-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - gateway_id                 = "igw-0fac839c1cffa5278"
+                # (12 unchanged attributes hidden)
+            },
+          - {
+              - cidr_block                 = "10.0.0.0/16"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+          - {
+              - cidr_block                 = "10.20.0.0/16"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Component" = "routing"
+          - "Name"      = "fdco-transit-public-rt"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all         = {
+          - "Component"   = "routing"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-public-rt"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+      - vpc_id           = "vpc-02f164f578a5b27e2" -> null
+    }
+
+  # aws_route_table.transit_tgw will be destroyed
+  - resource "aws_route_table" "transit_tgw" {
+      - arn              = "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-05f84305e8cb6a1c9" -> null
+      - id               = "rtb-05f84305e8cb6a1c9" -> null
+      - owner_id         = "520728855677" -> null
+      - propagating_vgws = [] -> null
+      - region           = "eu-west-2" -> null
+      - route            = [
+          - {
+              - cidr_block                 = "0.0.0.0/0"
+              - nat_gateway_id             = "nat-0c097baea50429320"
+                # (12 unchanged attributes hidden)
+            },
+          - {
+              - cidr_block                 = "10.0.0.0/16"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+          - {
+              - cidr_block                 = "10.20.0.0/16"
+              - transit_gateway_id         = "tgw-0901b7f583af562fa"
+                # (12 unchanged attributes hidden)
+            },
+        ] -> null
+      - tags             = {
+          - "Component" = "routing"
+          - "Name"      = "fdco-transit-tgw-rt"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all         = {
+          - "Component"   = "routing"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-tgw-rt"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+      - vpc_id           = "vpc-02f164f578a5b27e2" -> null
+    }
+
+  # aws_route_table_association.operations_private_a will be destroyed
+  - resource "aws_route_table_association" "operations_private_a" {
+      - id             = "rtbassoc-08901c951161b6b1f" -> null
+      - region         = "eu-west-2" -> null
+      - route_table_id = "rtb-0f1c9902c6fa45b8f" -> null
+      - subnet_id      = "subnet-0635e6a6ded956d18" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.operations_private_b will be destroyed
+  - resource "aws_route_table_association" "operations_private_b" {
+      - id             = "rtbassoc-0de2832811bb33441" -> null
+      - region         = "eu-west-2" -> null
+      - route_table_id = "rtb-0f1c9902c6fa45b8f" -> null
+      - subnet_id      = "subnet-038fc309fd6c7b577" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.private_a will be destroyed
+  - resource "aws_route_table_association" "private_a" {
+      - id             = "rtbassoc-0c58b4d33483d6dc3" -> null
+      - region         = "eu-west-2" -> null
+      - route_table_id = "rtb-0c80bd8ee84a41b41" -> null
+      - subnet_id      = "subnet-0ca39a8a171b4dcef" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.private_b will be destroyed
+  - resource "aws_route_table_association" "private_b" {
+      - id             = "rtbassoc-0177b17f05dff514f" -> null
+      - region         = "eu-west-2" -> null
+      - route_table_id = "rtb-0c80bd8ee84a41b41" -> null
+      - subnet_id      = "subnet-01101f822784955a4" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.transit_public_a will be destroyed
+  - resource "aws_route_table_association" "transit_public_a" {
+      - id             = "rtbassoc-0b534548faba5e681" -> null
+      - region         = "eu-west-2" -> null
+      - route_table_id = "rtb-0c08ba871eff21b25" -> null
+      - subnet_id      = "subnet-0ea5af54c43c8e141" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_route_table_association.transit_tgw_a will be destroyed
+  - resource "aws_route_table_association" "transit_tgw_a" {
+      - id             = "rtbassoc-026ba08767dec3096" -> null
+      - region         = "eu-west-2" -> null
+      - route_table_id = "rtb-05f84305e8cb6a1c9" -> null
+      - subnet_id      = "subnet-0f3af64e235ebda0a" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.applications_test will be destroyed
+  - resource "aws_security_group" "applications_test" {
+      - arn                    = "arn:aws:ec2:eu-west-2:520728855677:security-group/sg-0f160493ac35091ec" -> null
+      - description            = "Allow test HTTP traffic from Operations VPC" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Allow outbound traffic"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-0f160493ac35091ec" -> null
+      - ingress                = [] -> null
+      - name                   = "fdco-applications-test-sg" -> null
+      - owner_id               = "520728855677" -> null
+      - region                 = "eu-west-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "fdco-applications-test-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-applications-test-sg"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - vpc_id                 = "vpc-0ce32ea2191a0df32" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_security_group.windows_admin will be destroyed
+  - resource "aws_security_group" "windows_admin" {
+      - arn                    = "arn:aws:ec2:eu-west-2:520728855677:security-group/sg-01bb1356a37506c6e" -> null
+      - description            = "Security group for Windows AD administration" -> null
+      - egress                 = [
+          - {
+              - cidr_blocks      = [
+                  - "0.0.0.0/0",
+                ]
+              - description      = "Outbound connectivity"
+              - from_port        = 0
+              - ipv6_cidr_blocks = []
+              - prefix_list_ids  = []
+              - protocol         = "-1"
+              - security_groups  = []
+              - self             = false
+              - to_port          = 0
+            },
+        ] -> null
+      - id                     = "sg-01bb1356a37506c6e" -> null
+      - ingress                = [] -> null
+      - name                   = "fdco-windows-admin-sg" -> null
+      - owner_id               = "520728855677" -> null
+      - region                 = "eu-west-2" -> null
+      - revoke_rules_on_delete = false -> null
+      - tags                   = {
+          - "Name" = "fdco-windows-admin-sg"
+        } -> null
+      - tags_all               = {
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-windows-admin-sg"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - vpc_id                 = "vpc-0b0eed4645db5d6bf" -> null
+        # (1 unchanged attribute hidden)
+    }
+
+  # aws_subnet.operations_private_a will be destroyed
+  - resource "aws_subnet" "operations_private_a" {
+      - arn                                            = "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0635e6a6ded956d18" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-west-2a" -> null
+      - availability_zone_id                           = "euw2-az2" -> null
+      - cidr_block                                     = "10.20.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0635e6a6ded956d18" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "520728855677" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-west-2" -> null
+      - tags                                           = {
+          - "Component" = "operations-workloads"
+          - "Name"      = "fdco-operations-private-subnet-a"
+          - "VPC"       = "operations"
+        } -> null
+      - tags_all                                       = {
+          - "Component"   = "operations-workloads"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-private-subnet-a"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "operations"
+        } -> null
+      - vpc_id                                         = "vpc-0b0eed4645db5d6bf" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.operations_private_b will be destroyed
+  - resource "aws_subnet" "operations_private_b" {
+      - arn                                            = "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-038fc309fd6c7b577" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-west-2b" -> null
+      - availability_zone_id                           = "euw2-az3" -> null
+      - cidr_block                                     = "10.20.2.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-038fc309fd6c7b577" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "520728855677" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-west-2" -> null
+      - tags                                           = {
+          - "Component" = "operations-workloads"
+          - "Name"      = "fdco-operations-private-subnet-b"
+          - "VPC"       = "operations"
+        } -> null
+      - tags_all                                       = {
+          - "Component"   = "operations-workloads"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-private-subnet-b"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "operations"
+        } -> null
+      - vpc_id                                         = "vpc-0b0eed4645db5d6bf" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private_a will be destroyed
+  - resource "aws_subnet" "private_a" {
+      - arn                                            = "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0ca39a8a171b4dcef" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-west-2a" -> null
+      - availability_zone_id                           = "euw2-az2" -> null
+      - cidr_block                                     = "10.0.4.0/22" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0ca39a8a171b4dcef" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "520728855677" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-west-2" -> null
+      - tags                                           = {
+          - "Component"                       = "application-workloads"
+          - "Name"                            = "fdco-applications-private-subnet-a"
+          - "VPC"                             = "applications"
+          - "kubernetes.io/role/internal-elb" = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Component"                       = "application-workloads"
+          - "Environment"                     = "lab"
+          - "ManagedBy"                       = "Terraform"
+          - "Name"                            = "fdco-applications-private-subnet-a"
+          - "Owner"                           = "PlatformEngineering"
+          - "Project"                         = "fdco-platform-lab"
+          - "VPC"                             = "applications"
+          - "kubernetes.io/role/internal-elb" = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0ce32ea2191a0df32" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.private_b will be destroyed
+  - resource "aws_subnet" "private_b" {
+      - arn                                            = "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-01101f822784955a4" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-west-2b" -> null
+      - availability_zone_id                           = "euw2-az3" -> null
+      - cidr_block                                     = "10.0.8.0/22" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-01101f822784955a4" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "520728855677" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-west-2" -> null
+      - tags                                           = {
+          - "Component"                       = "application-workloads"
+          - "Name"                            = "fdco-applications-private-subnet-b"
+          - "VPC"                             = "applications"
+          - "kubernetes.io/role/internal-elb" = "1"
+        } -> null
+      - tags_all                                       = {
+          - "Component"                       = "application-workloads"
+          - "Environment"                     = "lab"
+          - "ManagedBy"                       = "Terraform"
+          - "Name"                            = "fdco-applications-private-subnet-b"
+          - "Owner"                           = "PlatformEngineering"
+          - "Project"                         = "fdco-platform-lab"
+          - "VPC"                             = "applications"
+          - "kubernetes.io/role/internal-elb" = "1"
+        } -> null
+      - vpc_id                                         = "vpc-0ce32ea2191a0df32" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.transit_public_a will be destroyed
+  - resource "aws_subnet" "transit_public_a" {
+      - arn                                            = "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0ea5af54c43c8e141" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-west-2a" -> null
+      - availability_zone_id                           = "euw2-az2" -> null
+      - cidr_block                                     = "10.100.1.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0ea5af54c43c8e141" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "520728855677" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-west-2" -> null
+      - tags                                           = {
+          - "Component" = "egress"
+          - "Name"      = "fdco-transit-public-subnet-a"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all                                       = {
+          - "Component"   = "egress"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-public-subnet-a"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+      - vpc_id                                         = "vpc-02f164f578a5b27e2" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_subnet.transit_tgw_a will be destroyed
+  - resource "aws_subnet" "transit_tgw_a" {
+      - arn                                            = "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0f3af64e235ebda0a" -> null
+      - assign_ipv6_address_on_creation                = false -> null
+      - availability_zone                              = "eu-west-2a" -> null
+      - availability_zone_id                           = "euw2-az2" -> null
+      - cidr_block                                     = "10.100.10.0/24" -> null
+      - enable_dns64                                   = false -> null
+      - enable_lni_at_device_index                     = 0 -> null
+      - enable_resource_name_dns_a_record_on_launch    = false -> null
+      - enable_resource_name_dns_aaaa_record_on_launch = false -> null
+      - id                                             = "subnet-0f3af64e235ebda0a" -> null
+      - ipv6_native                                    = false -> null
+      - map_customer_owned_ip_on_launch                = false -> null
+      - map_public_ip_on_launch                        = false -> null
+      - owner_id                                       = "520728855677" -> null
+      - private_dns_hostname_type_on_launch            = "ip-name" -> null
+      - region                                         = "eu-west-2" -> null
+      - tags                                           = {
+          - "Component" = "networking"
+          - "Name"      = "fdco-transit-tgw-subnet-a"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all                                       = {
+          - "Component"   = "networking"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-tgw-subnet-a"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+      - vpc_id                                         = "vpc-02f164f578a5b27e2" -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.applications will be destroyed
+  - resource "aws_vpc" "applications" {
+      - arn                                  = "arn:aws:ec2:eu-west-2:520728855677:vpc/vpc-0ce32ea2191a0df32" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.0.0.0/16" -> null
+      - default_network_acl_id               = "acl-04d76468c8b389414" -> null
+      - default_route_table_id               = "rtb-098c1702cb4a687c8" -> null
+      - default_security_group_id            = "sg-0cbc577b186853298" -> null
+      - dhcp_options_id                      = "dopt-0bde9ab63de4cea5b" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0ce32ea2191a0df32" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-098c1702cb4a687c8" -> null
+      - owner_id                             = "520728855677" -> null
+      - region                               = "eu-west-2" -> null
+      - tags                                 = {
+          - "Component" = "application-platform"
+          - "Name"      = "fdco-applications-vpc"
+          - "VPC"       = "applications"
+        } -> null
+      - tags_all                             = {
+          - "Component"   = "application-platform"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-applications-vpc"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "applications"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.operations will be destroyed
+  - resource "aws_vpc" "operations" {
+      - arn                                  = "arn:aws:ec2:eu-west-2:520728855677:vpc/vpc-0b0eed4645db5d6bf" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.20.0.0/16" -> null
+      - default_network_acl_id               = "acl-0b74619feceea4411" -> null
+      - default_route_table_id               = "rtb-09f9390f1b69d0f69" -> null
+      - default_security_group_id            = "sg-0f976d046882ad587" -> null
+      - dhcp_options_id                      = "dopt-0bde9ab63de4cea5b" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-0b0eed4645db5d6bf" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-09f9390f1b69d0f69" -> null
+      - owner_id                             = "520728855677" -> null
+      - region                               = "eu-west-2" -> null
+      - tags                                 = {
+          - "Component" = "operations-platform"
+          - "Name"      = "fdco-operations-vpc"
+          - "VPC"       = "operations"
+        } -> null
+      - tags_all                             = {
+          - "Component"   = "operations-platform"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-vpc"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "operations"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_vpc.transit will be destroyed
+  - resource "aws_vpc" "transit" {
+      - arn                                  = "arn:aws:ec2:eu-west-2:520728855677:vpc/vpc-02f164f578a5b27e2" -> null
+      - assign_generated_ipv6_cidr_block     = false -> null
+      - cidr_block                           = "10.100.0.0/16" -> null
+      - default_network_acl_id               = "acl-0068a31ebd6303667" -> null
+      - default_route_table_id               = "rtb-039932150b5f88048" -> null
+      - default_security_group_id            = "sg-03842114d4d4dd73d" -> null
+      - dhcp_options_id                      = "dopt-0bde9ab63de4cea5b" -> null
+      - enable_dns_hostnames                 = true -> null
+      - enable_dns_support                   = true -> null
+      - enable_network_address_usage_metrics = false -> null
+      - id                                   = "vpc-02f164f578a5b27e2" -> null
+      - instance_tenancy                     = "default" -> null
+      - ipv6_netmask_length                  = 0 -> null
+      - main_route_table_id                  = "rtb-039932150b5f88048" -> null
+      - owner_id                             = "520728855677" -> null
+      - region                               = "eu-west-2" -> null
+      - tags                                 = {
+          - "Component" = "networking"
+          - "Name"      = "fdco-transit-vpc"
+          - "VPC"       = "transit"
+        } -> null
+      - tags_all                             = {
+          - "Component"   = "networking"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-transit-vpc"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+          - "VPC"         = "transit"
+        } -> null
+        # (4 unchanged attributes hidden)
+    }
+
+  # aws_workspaces_directory.fdco will be destroyed
+  - resource "aws_workspaces_directory" "fdco" {
+      - alias                           = "d-9c67b413e4" -> null
+      - directory_id                    = "d-9c67b413e4" -> null
+      - directory_name                  = "lab.fdco.internal" -> null
+      - directory_type                  = "AD_CONNECTOR" -> null
+      - dns_ip_addresses                = [
+          - "10.20.1.197",
+          - "10.20.2.77",
+        ] -> null
+      - iam_role_id                     = "arn:aws:iam::520728855677:role/workspaces_DefaultRole" -> null
+      - id                              = "d-9c67b413e4" -> null
+      - ip_group_ids                    = [] -> null
+      - region                          = "eu-west-2" -> null
+      - registration_code               = "wslhr+VTSD5V" -> null
+      - subnet_ids                      = [
+          - "subnet-038fc309fd6c7b577",
+          - "subnet-0635e6a6ded956d18",
+        ] -> null
+      - tags                            = {
+          - "Component" = "workspaces"
+          - "Name"      = "fdco-operations-workspaces-directory"
+        } -> null
+      - tags_all                        = {
+          - "Component"   = "workspaces"
+          - "Environment" = "lab"
+          - "ManagedBy"   = "Terraform"
+          - "Name"        = "fdco-operations-workspaces-directory"
+          - "Owner"       = "PlatformEngineering"
+          - "Project"     = "fdco-platform-lab"
+        } -> null
+      - tenancy                         = "SHARED" -> null
+      - user_identity_type              = "AWS_DIRECTORY_SERVICE" -> null
+      - workspace_security_group_id     = "sg-07e030bec438dcb72" -> null
+      - workspace_type                  = "PERSONAL" -> null
+        # (2 unchanged attributes hidden)
+
+      - certificate_based_auth_properties {
+          - status                    = "DISABLED" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - saml_properties {
+          - relay_state_parameter_name = "RelayState" -> null
+          - status                     = "DISABLED" -> null
+            # (1 unchanged attribute hidden)
+        }
+
+      - self_service_permissions {
+          - change_compute_type  = false -> null
+          - increase_volume_size = false -> null
+          - rebuild_workspace    = false -> null
+          - restart_workspace    = true -> null
+          - switch_running_mode  = false -> null
+        }
+
+      - workspace_access_properties {
+          - device_type_android    = "ALLOW" -> null
+          - device_type_chromeos   = "ALLOW" -> null
+          - device_type_ios        = "ALLOW" -> null
+          - device_type_linux      = "DENY" -> null
+          - device_type_osx        = "ALLOW" -> null
+          - device_type_web        = "DENY" -> null
+          - device_type_windows    = "ALLOW" -> null
+          - device_type_zeroclient = "ALLOW" -> null
+        }
+
+      - workspace_creation_properties {
+          - enable_internet_access              = false -> null
+          - enable_maintenance_mode             = true -> null
+          - user_enabled_as_local_administrator = true -> null
+            # (2 unchanged attributes hidden)
+        }
+    }
+
+Plan: 0 to add, 0 to change, 53 to destroy.
+
+Changes to Outputs:
+  - applications_test_private_ip = "10.0.6.79" -> null
+  - applications_vpc_id          = "vpc-0ce32ea2191a0df32" -> null
+  - private_subnet_ids           = [
+      - "subnet-0ca39a8a171b4dcef",
+      - "subnet-01101f822784955a4",
+    ] -> null
+  - transit_vpc_id               = "vpc-02f164f578a5b27e2" -> null

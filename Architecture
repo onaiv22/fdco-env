@@ -1,0 +1,26 @@
+                 AWS-managed
+              EKS Control Plane
+                     │
+              X-ENIs in our VPC
+                     │
+        ┌────────────┴────────────┐
+        │                         │
+ Private Subnet A          Private Subnet B
+        │                         │
+    t3.small                  t3.small
+        │                         │
+     aws-node                  aws-node
+        └───────────┬─────────────┘
+                    │
+            ServiceAccount
+              "aws-node"
+                    │
+          Pod Identity Association
+                    │
+                    ▼
+         VPC CNI IAM Role
+                    │
+          AmazonEKS_CNI_Policy
+                    │
+                    ▼
+          AWS EC2 Networking APIs

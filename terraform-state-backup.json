@@ -1,0 +1,2468 @@
+{
+  "version": 4,
+  "terraform_version": "1.14.6",
+  "serial": 577,
+  "lineage": "0ef071c7-01bc-244f-ec47-32ba6f6827f0",
+  "outputs": {
+    "applications_vpc_id": {
+      "value": "vpc-0d530da7b3445e87c",
+      "type": "string"
+    },
+    "private_subnet_ids": {
+      "value": [
+        "subnet-0260f30a9b92a07cd",
+        "subnet-0b80b57d4d866c8cd"
+      ],
+      "type": [
+        "tuple",
+        [
+          "string",
+          "string"
+        ]
+      ]
+    },
+    "transit_vpc_id": {
+      "value": "vpc-096d1ad86fbd0c90d",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "workspaces_assume_role",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "3265149103",
+            "json": "{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [\n    {\n      \"Effect\": \"Allow\",\n      \"Action\": \"sts:AssumeRole\",\n      \"Principal\": {\n        \"Service\": \"workspaces.amazonaws.com\"\n      }\n    }\n  ]\n}",
+            "minified_json": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Action\":\"sts:AssumeRole\",\"Principal\":{\"Service\":\"workspaces.amazonaws.com\"}}]}",
+            "override_json": null,
+            "override_policy_documents": null,
+            "policy_id": null,
+            "source_json": null,
+            "source_policy_documents": null,
+            "statement": [
+              {
+                "actions": [
+                  "sts:AssumeRole"
+                ],
+                "condition": [],
+                "effect": "Allow",
+                "not_actions": [],
+                "not_principals": [],
+                "not_resources": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      "workspaces.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [],
+                "sid": ""
+              }
+            ],
+            "version": "2012-10-17"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_directory_service_directory",
+      "name": "ad_connector",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_url": "d-9c67b47634.awsapps.com",
+            "alias": "d-9c67b47634",
+            "connect_settings": [
+              {
+                "availability_zones": [
+                  "eu-west-2a",
+                  "eu-west-2b"
+                ],
+                "connect_ips": [
+                  "10.20.1.222",
+                  "10.20.2.165"
+                ],
+                "customer_dns_ips": [
+                  "10.20.1.148",
+                  "10.20.2.236"
+                ],
+                "customer_username": "Admin",
+                "subnet_ids": [
+                  "subnet-0db9fd0d56ab62117",
+                  "subnet-0ecd4e26442343aed"
+                ],
+                "vpc_id": "vpc-0fa9d057ed73ed215"
+              }
+            ],
+            "description": "",
+            "desired_number_of_domain_controllers": 0,
+            "dns_ip_addresses": [
+              "10.20.1.222",
+              "10.20.2.165"
+            ],
+            "edition": "",
+            "enable_directory_data_access": false,
+            "enable_sso": false,
+            "id": "d-9c67b47634",
+            "name": "lab.fdco.internal",
+            "password": "Password123",
+            "region": "eu-west-2",
+            "security_group_id": "sg-044cb4d2ee53ce61e",
+            "short_name": "lab",
+            "size": "Small",
+            "tags": {
+              "Component": "ad-connector",
+              "Name": "fdco-operations-ad-connector",
+              "VPC": "operations"
+            },
+            "tags_all": {
+              "Component": "ad-connector",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-ad-connector",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "operations"
+            },
+            "timeouts": null,
+            "type": "ADConnector",
+            "vpc_settings": []
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozNjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInVwZGF0ZSI6MzYwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_directory_service_directory.managed_ad",
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_directory_service_directory",
+      "name": "managed_ad",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_url": "d-9c67b476ed.awsapps.com",
+            "alias": "d-9c67b476ed",
+            "connect_settings": [],
+            "description": "",
+            "desired_number_of_domain_controllers": 2,
+            "dns_ip_addresses": [
+              "10.20.1.148",
+              "10.20.2.236"
+            ],
+            "edition": "Standard",
+            "enable_directory_data_access": false,
+            "enable_sso": false,
+            "id": "d-9c67b476ed",
+            "name": "lab.fdco.internal",
+            "password": "Password123",
+            "region": "eu-west-2",
+            "security_group_id": "sg-0260ffa7ed98c7761",
+            "short_name": "FDCO",
+            "size": "Small",
+            "tags": {
+              "Component": "active-directory",
+              "Name": "fdco-operations-managed-ad",
+              "VPC": "operations"
+            },
+            "tags_all": {
+              "Component": "active-directory",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-managed-ad",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "operations"
+            },
+            "timeouts": null,
+            "type": "MicrosoftAD",
+            "vpc_settings": [
+              {
+                "availability_zones": [
+                  "eu-west-2a",
+                  "eu-west-2b"
+                ],
+                "subnet_ids": [
+                  "subnet-0db9fd0d56ab62117",
+                  "subnet-0ecd4e26442343aed"
+                ],
+                "vpc_id": "vpc-0fa9d057ed73ed215"
+              }
+            ]
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "password"
+              }
+            ]
+          ],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozNjAwMDAwMDAwMDAwLCJkZWxldGUiOjM2MDAwMDAwMDAwMDAsInVwZGF0ZSI6MzYwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ec2_transit_gateway",
+      "name": "main",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "amazon_side_asn": 64512,
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:transit-gateway/tgw-04db1ec23d07353ed",
+            "association_default_route_table_id": "tgw-rtb-0b3e43c54d2625f72",
+            "auto_accept_shared_attachments": "disable",
+            "default_route_table_association": "enable",
+            "default_route_table_propagation": "enable",
+            "description": "Central Transit Gateway for FCDO Platform Lab",
+            "dns_support": "enable",
+            "encryption_support": "disable",
+            "id": "tgw-04db1ec23d07353ed",
+            "multicast_support": "disable",
+            "owner_id": "520728855677",
+            "propagation_default_route_table_id": "tgw-rtb-0b3e43c54d2625f72",
+            "region": "eu-west-2",
+            "security_group_referencing_support": "disable",
+            "tags": {
+              "Component": "networking",
+              "Name": "fdco-central-transit-gateway"
+            },
+            "tags_all": {
+              "Component": "networking",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-central-transit-gateway",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab"
+            },
+            "timeouts": null,
+            "transit_gateway_cidr_blocks": [],
+            "vpn_ecmp_support": "enable"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6NjAwMDAwMDAwMDAwLCJ1cGRhdGUiOjYwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ec2_transit_gateway_route",
+      "name": "default_to_transit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "blackhole": false,
+            "destination_cidr_block": "0.0.0.0/0",
+            "id": "tgw-rtb-0b3e43c54d2625f72_0.0.0.0/0",
+            "region": "eu-west-2",
+            "transit_gateway_attachment_id": "tgw-attach-0f17ccd1651bff067",
+            "transit_gateway_route_table_id": "tgw-rtb-0b3e43c54d2625f72"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.transit",
+            "aws_subnet.transit_tgw_a",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ec2_transit_gateway_vpc_attachment",
+      "name": "applications",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "appliance_mode_support": "disable",
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:transit-gateway-attachment/tgw-attach-0c50a1c528221f8a5",
+            "dns_support": "enable",
+            "id": "tgw-attach-0c50a1c528221f8a5",
+            "ipv6_support": "disable",
+            "region": "eu-west-2",
+            "security_group_referencing_support": "enable",
+            "subnet_ids": [
+              "subnet-0260f30a9b92a07cd",
+              "subnet-0b80b57d4d866c8cd"
+            ],
+            "tags": {
+              "Component": "networking",
+              "Name": "fdco-applications-vpc-tgw-attachment",
+              "VPC": "applications"
+            },
+            "tags_all": {
+              "Component": "networking",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-applications-vpc-tgw-attachment",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "applications"
+            },
+            "transit_gateway_default_route_table_association": true,
+            "transit_gateway_default_route_table_propagation": true,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_id": "vpc-0d530da7b3445e87c",
+            "vpc_owner_id": "520728855677"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_subnet.private_a",
+            "aws_subnet.private_b",
+            "aws_vpc.applications"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ec2_transit_gateway_vpc_attachment",
+      "name": "operations",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "appliance_mode_support": "disable",
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:transit-gateway-attachment/tgw-attach-0f411a3dd28a6103a",
+            "dns_support": "enable",
+            "id": "tgw-attach-0f411a3dd28a6103a",
+            "ipv6_support": "disable",
+            "region": "eu-west-2",
+            "security_group_referencing_support": "enable",
+            "subnet_ids": [
+              "subnet-0db9fd0d56ab62117",
+              "subnet-0ecd4e26442343aed"
+            ],
+            "tags": {
+              "Component": "networking",
+              "Name": "fdco-operations-vpc-tgw-attachment",
+              "VPC": "operations"
+            },
+            "tags_all": {
+              "Component": "networking",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-vpc-tgw-attachment",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "operations"
+            },
+            "transit_gateway_default_route_table_association": true,
+            "transit_gateway_default_route_table_propagation": true,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_id": "vpc-0fa9d057ed73ed215",
+            "vpc_owner_id": "520728855677"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_ec2_transit_gateway_vpc_attachment",
+      "name": "transit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "appliance_mode_support": "disable",
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:transit-gateway-attachment/tgw-attach-0f17ccd1651bff067",
+            "dns_support": "enable",
+            "id": "tgw-attach-0f17ccd1651bff067",
+            "ipv6_support": "disable",
+            "region": "eu-west-2",
+            "security_group_referencing_support": "enable",
+            "subnet_ids": [
+              "subnet-06f7a62f3831f266e"
+            ],
+            "tags": {
+              "Component": "networking",
+              "Name": "fdco-transit-vpc-tgw-attachment",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "networking",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-vpc-tgw-attachment",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "transit_gateway_default_route_table_association": true,
+            "transit_gateway_default_route_table_propagation": true,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_id": "vpc-096d1ad86fbd0c90d",
+            "vpc_owner_id": "520728855677"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_subnet.transit_tgw_a",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_eip",
+      "name": "transit_nat",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "address": null,
+            "allocation_id": "eipalloc-0214fa66af736b9d6",
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:elastic-ip/eipalloc-0214fa66af736b9d6",
+            "associate_with_private_ip": null,
+            "association_id": "eipassoc-04f84245a3063ab66",
+            "carrier_ip": "",
+            "customer_owned_ip": "",
+            "customer_owned_ipv4_pool": "",
+            "domain": "vpc",
+            "id": "eipalloc-0214fa66af736b9d6",
+            "instance": "",
+            "ipam_pool_id": "",
+            "network_border_group": "eu-west-2",
+            "network_interface": "eni-028c1379fc10bee8c",
+            "private_dns": "ip-10-100-1-191.eu-west-2.compute.internal",
+            "private_ip": "10.100.1.191",
+            "ptr_record": "",
+            "public_dns": "ec2-51-24-109-53.eu-west-2.compute.amazonaws.com",
+            "public_ip": "51.24.109.53",
+            "public_ipv4_pool": "amazon",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "egress",
+              "Name": "fdco-transit-nat-eip-a",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "egress",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-nat-eip-a",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "eipalloc-0214fa66af736b9d6",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiZGVsZXRlIjoxODAwMDAwMDAwMDAsInJlYWQiOjkwMDAwMDAwMDAwMCwidXBkYXRlIjozMDAwMDAwMDAwMDB9fQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role",
+      "name": "workspaces_default",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:iam::520728855677:role/workspaces_DefaultRole",
+            "assume_role_policy": "{\"Statement\":[{\"Action\":\"sts:AssumeRole\",\"Effect\":\"Allow\",\"Principal\":{\"Service\":\"workspaces.amazonaws.com\"}}],\"Version\":\"2012-10-17\"}",
+            "create_date": "2026-10-11T19:17:33Z",
+            "description": "",
+            "force_detach_policies": false,
+            "id": "workspaces_DefaultRole",
+            "inline_policy": [],
+            "managed_policy_arns": [],
+            "max_session_duration": 3600,
+            "name": "workspaces_DefaultRole",
+            "name_prefix": "",
+            "path": "/",
+            "permissions_boundary": "",
+            "tags": null,
+            "tags_all": {
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab"
+            },
+            "unique_id": "AROAXSPO3YR6RUDVEQ47A"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "name": "workspaces_DefaultRole"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "data.aws_iam_policy_document.workspaces_assume_role"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "workspaces_self_service",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "workspaces_DefaultRole/arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess",
+            "role": "workspaces_DefaultRole"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesSelfServiceAccess",
+            "role": "workspaces_DefaultRole"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.workspaces_default",
+            "data.aws_iam_policy_document.workspaces_assume_role"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_iam_role_policy_attachment",
+      "name": "workspaces_service_access",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "id": "workspaces_DefaultRole/arn:aws:iam::aws:policy/AmazonWorkSpacesServiceAccess",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesServiceAccess",
+            "role": "workspaces_DefaultRole"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "policy_arn": "arn:aws:iam::aws:policy/AmazonWorkSpacesServiceAccess",
+            "role": "workspaces_DefaultRole"
+          },
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_iam_role.workspaces_default",
+            "data.aws_iam_policy_document.workspaces_assume_role"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_internet_gateway",
+      "name": "transit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:internet-gateway/igw-0893d232092d44914",
+            "id": "igw-0893d232092d44914",
+            "owner_id": "520728855677",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "egress",
+              "Name": "fdco-transit-internet-gateway",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "egress",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-internet-gateway",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-096d1ad86fbd0c90d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "igw-0893d232092d44914",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_nat_gateway",
+      "name": "transit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "allocation_id": "eipalloc-0214fa66af736b9d6",
+            "association_id": "eipassoc-04f84245a3063ab66",
+            "auto_provision_zones": null,
+            "auto_scaling_ips": null,
+            "availability_mode": "zonal",
+            "availability_zone_address": [],
+            "connectivity_type": "public",
+            "id": "nat-087880cef06c21c7a",
+            "network_interface_id": "eni-028c1379fc10bee8c",
+            "private_ip": "10.100.1.191",
+            "public_ip": "51.24.109.53",
+            "region": "eu-west-2",
+            "regional_nat_gateway_address": [],
+            "regional_nat_gateway_auto_mode": null,
+            "route_table_id": null,
+            "secondary_allocation_ids": [],
+            "secondary_private_ip_address_count": 0,
+            "secondary_private_ip_addresses": [],
+            "subnet_id": "subnet-09bd6ba30b70f60b7",
+            "tags": {
+              "Component": "egress",
+              "Name": "fdco-transit-nat-gateway-a",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "egress",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-nat-gateway-a",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-096d1ad86fbd0c90d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "nat-087880cef06c21c7a",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTgwMDAwMDAwMDAwMCwidXBkYXRlIjo2MDAwMDAwMDAwMDB9fQ==",
+          "dependencies": [
+            "aws_eip.transit_nat",
+            "aws_internet_gateway.transit",
+            "aws_subnet.transit_public_a",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "applications_to_transit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "10.100.0.0/16",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-0322ea7b16a07ed88373368074",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0322ea7b16a07ed88",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "10.100.0.0/16",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0322ea7b16a07ed88"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.applications",
+            "aws_route_table.private",
+            "aws_subnet.private_a",
+            "aws_subnet.private_b",
+            "aws_vpc.applications",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "eks_default_egress",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-0322ea7b16a07ed881080289494",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0322ea7b16a07ed88",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0322ea7b16a07ed88"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.applications",
+            "aws_route_table.private",
+            "aws_subnet.private_a",
+            "aws_subnet.private_b",
+            "aws_vpc.applications"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "operations_default_egress",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-0d879cbf7faa4dbcb1080289494",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d879cbf7faa4dbcb",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d879cbf7faa4dbcb"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.operations",
+            "aws_route_table.operations_private",
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "operations_to_transit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "10.100.0.0/16",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-0d879cbf7faa4dbcb373368074",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d879cbf7faa4dbcb",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "10.100.0.0/16",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d879cbf7faa4dbcb"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.operations",
+            "aws_route_table.operations_private",
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_vpc.operations",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "transit_public_internet",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "igw-0893d232092d44914",
+            "id": "r-rtb-0f99d86ebbed32ea11080289494",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0f99d86ebbed32ea1",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0f99d86ebbed32ea1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_internet_gateway.transit",
+            "aws_route_table.transit_public",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "transit_public_to_applications",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "10.0.0.0/16",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-0f99d86ebbed32ea1179966490",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0f99d86ebbed32ea1",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "10.0.0.0/16",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0f99d86ebbed32ea1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.transit",
+            "aws_route_table.transit_public",
+            "aws_subnet.transit_tgw_a",
+            "aws_vpc.applications",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "transit_public_to_operations",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "10.20.0.0/16",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-0f99d86ebbed32ea1662290444",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0f99d86ebbed32ea1",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "10.20.0.0/16",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0f99d86ebbed32ea1"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.operations",
+            "aws_ec2_transit_gateway_vpc_attachment.transit",
+            "aws_route_table.transit_public",
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_subnet.transit_tgw_a",
+            "aws_vpc.operations",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "transit_tgw_to_nat",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-064c1b660709832f51080289494",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "nat-087880cef06c21c7a",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-064c1b660709832f5",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "0.0.0.0/0",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-064c1b660709832f5"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_eip.transit_nat",
+            "aws_internet_gateway.transit",
+            "aws_nat_gateway.transit",
+            "aws_route_table.transit_tgw",
+            "aws_subnet.transit_public_a",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "transit_to_applications",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "10.0.0.0/16",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-064c1b660709832f5179966490",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-064c1b660709832f5",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "10.0.0.0/16",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-064c1b660709832f5"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.transit",
+            "aws_route_table.transit_tgw",
+            "aws_subnet.transit_tgw_a",
+            "aws_vpc.applications",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route",
+      "name": "transit_to_operations",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "carrier_gateway_id": "",
+            "core_network_arn": "",
+            "destination_cidr_block": "10.20.0.0/16",
+            "destination_ipv6_cidr_block": "",
+            "destination_prefix_list_id": "",
+            "egress_only_gateway_id": "",
+            "gateway_id": "",
+            "id": "r-rtb-064c1b660709832f5662290444",
+            "instance_id": "",
+            "instance_owner_id": "",
+            "local_gateway_id": "",
+            "nat_gateway_id": "",
+            "network_interface_id": "",
+            "odb_network_arn": "",
+            "origin": "CreateRoute",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-064c1b660709832f5",
+            "state": "active",
+            "timeouts": null,
+            "transit_gateway_id": "tgw-04db1ec23d07353ed",
+            "vpc_endpoint_id": "",
+            "vpc_peering_connection_id": ""
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "destination_cidr_block": "10.20.0.0/16",
+            "destination_ipv6_cidr_block": null,
+            "destination_prefix_list_id": null,
+            "region": "eu-west-2",
+            "route_table_id": "rtb-064c1b660709832f5"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_ec2_transit_gateway.main",
+            "aws_ec2_transit_gateway_vpc_attachment.operations",
+            "aws_ec2_transit_gateway_vpc_attachment.transit",
+            "aws_route_table.transit_tgw",
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_subnet.transit_tgw_a",
+            "aws_vpc.operations",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "operations_private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-0d879cbf7faa4dbcb",
+            "id": "rtb-0d879cbf7faa4dbcb",
+            "owner_id": "520728855677",
+            "propagating_vgws": [],
+            "region": "eu-west-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "tgw-04db1ec23d07353ed",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Component": "routing",
+              "Name": "fdco-operations-private-rt-a",
+              "VPC": "operations"
+            },
+            "tags_all": {
+              "Component": "routing",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-private-rt-a",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "operations"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0fa9d057ed73ed215"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtb-0d879cbf7faa4dbcb",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "private",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-0322ea7b16a07ed88",
+            "id": "rtb-0322ea7b16a07ed88",
+            "owner_id": "520728855677",
+            "propagating_vgws": [],
+            "region": "eu-west-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "tgw-04db1ec23d07353ed",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              },
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "10.100.0.0/16",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "tgw-04db1ec23d07353ed",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Component": "routing",
+              "Name": "fdco-applications-private-rt",
+              "VPC": "applications"
+            },
+            "tags_all": {
+              "Component": "routing",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-applications-private-rt",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "applications"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0d530da7b3445e87c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtb-0322ea7b16a07ed88",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.applications"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "transit_public",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-0f99d86ebbed32ea1",
+            "id": "rtb-0f99d86ebbed32ea1",
+            "owner_id": "520728855677",
+            "propagating_vgws": [],
+            "region": "eu-west-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "igw-0893d232092d44914",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              },
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "10.0.0.0/16",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "tgw-04db1ec23d07353ed",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              },
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "10.20.0.0/16",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "tgw-04db1ec23d07353ed",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Component": "routing",
+              "Name": "fdco-transit-public-rt",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "routing",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-public-rt",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-096d1ad86fbd0c90d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtb-0f99d86ebbed32ea1",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table",
+      "name": "transit_tgw",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:route-table/rtb-064c1b660709832f5",
+            "id": "rtb-064c1b660709832f5",
+            "owner_id": "520728855677",
+            "propagating_vgws": [],
+            "region": "eu-west-2",
+            "route": [
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "0.0.0.0/0",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "nat-087880cef06c21c7a",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              },
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "10.0.0.0/16",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "tgw-04db1ec23d07353ed",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              },
+              {
+                "carrier_gateway_id": "",
+                "cidr_block": "10.20.0.0/16",
+                "core_network_arn": "",
+                "destination_prefix_list_id": "",
+                "egress_only_gateway_id": "",
+                "gateway_id": "",
+                "ipv6_cidr_block": "",
+                "local_gateway_id": "",
+                "nat_gateway_id": "",
+                "network_interface_id": "",
+                "odb_network_arn": "",
+                "transit_gateway_id": "tgw-04db1ec23d07353ed",
+                "vpc_endpoint_id": "",
+                "vpc_peering_connection_id": ""
+              }
+            ],
+            "tags": {
+              "Component": "routing",
+              "Name": "fdco-transit-tgw-rt",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "routing",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-tgw-rt",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-096d1ad86fbd0c90d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtb-064c1b660709832f5",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "operations_private_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-048331cfb3ad3a4c3",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d879cbf7faa4dbcb",
+            "subnet_id": "subnet-0db9fd0d56ab62117",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtbassoc-048331cfb3ad3a4c3",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.operations_private",
+            "aws_subnet.operations_private_a",
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "operations_private_b",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-07d7d66cd3dca06dd",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0d879cbf7faa4dbcb",
+            "subnet_id": "subnet-0ecd4e26442343aed",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtbassoc-07d7d66cd3dca06dd",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.operations_private",
+            "aws_subnet.operations_private_b",
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0543abb7b7fc1bf7d",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0322ea7b16a07ed88",
+            "subnet_id": "subnet-0260f30a9b92a07cd",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtbassoc-0543abb7b7fc1bf7d",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.private",
+            "aws_subnet.private_a",
+            "aws_vpc.applications"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "private_b",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0aa35a146d8b4a521",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0322ea7b16a07ed88",
+            "subnet_id": "subnet-0b80b57d4d866c8cd",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtbassoc-0aa35a146d8b4a521",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.private",
+            "aws_subnet.private_b",
+            "aws_vpc.applications"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "transit_public_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0b89a82d1e776603f",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-0f99d86ebbed32ea1",
+            "subnet_id": "subnet-09bd6ba30b70f60b7",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtbassoc-0b89a82d1e776603f",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.transit_public",
+            "aws_subnet.transit_public_a",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_route_table_association",
+      "name": "transit_tgw_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "gateway_id": "",
+            "id": "rtbassoc-0be67e38c66341876",
+            "region": "eu-west-2",
+            "route_table_id": "rtb-064c1b660709832f5",
+            "subnet_id": "subnet-06f7a62f3831f266e",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "rtbassoc-0be67e38c66341876",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjEyMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "aws_route_table.transit_tgw",
+            "aws_subnet.transit_tgw_a",
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "operations_private_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0db9fd0d56ab62117",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.20.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0db9fd0d56ab62117",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "520728855677",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "operations-workloads",
+              "Name": "fdco-operations-private-subnet-a",
+              "VPC": "operations"
+            },
+            "tags_all": {
+              "Component": "operations-workloads",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-private-subnet-a",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "operations"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0fa9d057ed73ed215"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "subnet-0db9fd0d56ab62117",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "operations_private_b",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0ecd4e26442343aed",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2b",
+            "availability_zone_id": "euw2-az3",
+            "cidr_block": "10.20.2.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0ecd4e26442343aed",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "520728855677",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "operations-workloads",
+              "Name": "fdco-operations-private-subnet-b",
+              "VPC": "operations"
+            },
+            "tags_all": {
+              "Component": "operations-workloads",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-private-subnet-b",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "operations"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0fa9d057ed73ed215"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "subnet-0ecd4e26442343aed",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.operations"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0260f30a9b92a07cd",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.0.4.0/22",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0260f30a9b92a07cd",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "520728855677",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "application-workloads",
+              "Name": "fdco-applications-private-subnet-a",
+              "VPC": "applications",
+              "kubernetes.io/role/internal-elb": "1"
+            },
+            "tags_all": {
+              "Component": "application-workloads",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-applications-private-subnet-a",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "applications",
+              "kubernetes.io/role/internal-elb": "1"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0d530da7b3445e87c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "subnet-0260f30a9b92a07cd",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.applications"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "private_b",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-0b80b57d4d866c8cd",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2b",
+            "availability_zone_id": "euw2-az3",
+            "cidr_block": "10.0.8.0/22",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-0b80b57d4d866c8cd",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "520728855677",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "application-workloads",
+              "Name": "fdco-applications-private-subnet-b",
+              "VPC": "applications",
+              "kubernetes.io/role/internal-elb": "1"
+            },
+            "tags_all": {
+              "Component": "application-workloads",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-applications-private-subnet-b",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "applications",
+              "kubernetes.io/role/internal-elb": "1"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-0d530da7b3445e87c"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "subnet-0b80b57d4d866c8cd",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.applications"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "transit_public_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-09bd6ba30b70f60b7",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.100.1.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-09bd6ba30b70f60b7",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "520728855677",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "egress",
+              "Name": "fdco-transit-public-subnet-a",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "egress",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-public-subnet-a",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-096d1ad86fbd0c90d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "subnet-09bd6ba30b70f60b7",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "transit_tgw_a",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:subnet/subnet-06f7a62f3831f266e",
+            "assign_ipv6_address_on_creation": false,
+            "availability_zone": "eu-west-2a",
+            "availability_zone_id": "euw2-az2",
+            "cidr_block": "10.100.10.0/24",
+            "customer_owned_ipv4_pool": "",
+            "enable_dns64": false,
+            "enable_lni_at_device_index": 0,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "id": "subnet-06f7a62f3831f266e",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_association_id": "",
+            "ipv6_ipam_pool_id": null,
+            "ipv6_native": false,
+            "ipv6_netmask_length": null,
+            "map_customer_owned_ip_on_launch": false,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": "",
+            "owner_id": "520728855677",
+            "private_dns_hostname_type_on_launch": "ip-name",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "networking",
+              "Name": "fdco-transit-tgw-subnet-a",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "networking",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-tgw-subnet-a",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            },
+            "timeouts": null,
+            "vpc_id": "vpc-096d1ad86fbd0c90d"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "subnet-06f7a62f3831f266e",
+            "region": "eu-west-2"
+          },
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo2MDAwMDAwMDAwMDAsImRlbGV0ZSI6MTIwMDAwMDAwMDAwMH0sInNjaGVtYV92ZXJzaW9uIjoiMSJ9",
+          "dependencies": [
+            "aws_vpc.transit"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "applications",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:vpc/vpc-0d530da7b3445e87c",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.0.0.0/16",
+            "default_network_acl_id": "acl-076ccc380291d58c7",
+            "default_route_table_id": "rtb-022a44460a1e094c7",
+            "default_security_group_id": "sg-0eb4e3ec62684f847",
+            "dhcp_options_id": "dopt-0bde9ab63de4cea5b",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-0d530da7b3445e87c",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-022a44460a1e094c7",
+            "owner_id": "520728855677",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "application-platform",
+              "Name": "fdco-applications-vpc",
+              "VPC": "applications"
+            },
+            "tags_all": {
+              "Component": "application-platform",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-applications-vpc",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "applications"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "vpc-0d530da7b3445e87c",
+            "region": "eu-west-2"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "operations",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:vpc/vpc-0fa9d057ed73ed215",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.20.0.0/16",
+            "default_network_acl_id": "acl-00378916edebb542b",
+            "default_route_table_id": "rtb-09cb5d908ed013088",
+            "default_security_group_id": "sg-075b2a7da4033b6b3",
+            "dhcp_options_id": "dopt-0bde9ab63de4cea5b",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-0fa9d057ed73ed215",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-09cb5d908ed013088",
+            "owner_id": "520728855677",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "operations-platform",
+              "Name": "fdco-operations-vpc",
+              "VPC": "operations"
+            },
+            "tags_all": {
+              "Component": "operations-platform",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-vpc",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "operations"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "vpc-0fa9d057ed73ed215",
+            "region": "eu-west-2"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "transit",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 1,
+          "attributes": {
+            "arn": "arn:aws:ec2:eu-west-2:520728855677:vpc/vpc-096d1ad86fbd0c90d",
+            "assign_generated_ipv6_cidr_block": false,
+            "cidr_block": "10.100.0.0/16",
+            "default_network_acl_id": "acl-098a8ec7d9a131366",
+            "default_route_table_id": "rtb-03da156e64302af17",
+            "default_security_group_id": "sg-0dccebcb89b5ce8b7",
+            "dhcp_options_id": "dopt-0bde9ab63de4cea5b",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "enable_network_address_usage_metrics": false,
+            "id": "vpc-096d1ad86fbd0c90d",
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_association_id": "",
+            "ipv6_cidr_block": "",
+            "ipv6_cidr_block_network_border_group": "",
+            "ipv6_ipam_pool_id": "",
+            "ipv6_netmask_length": 0,
+            "main_route_table_id": "rtb-03da156e64302af17",
+            "owner_id": "520728855677",
+            "region": "eu-west-2",
+            "tags": {
+              "Component": "networking",
+              "Name": "fdco-transit-vpc",
+              "VPC": "transit"
+            },
+            "tags_all": {
+              "Component": "networking",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-transit-vpc",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab",
+              "VPC": "transit"
+            }
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "identity": {
+            "account_id": "520728855677",
+            "id": "vpc-096d1ad86fbd0c90d",
+            "region": "eu-west-2"
+          },
+          "private": "eyJzY2hlbWFfdmVyc2lvbiI6IjEifQ=="
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "aws_workspaces_directory",
+      "name": "fdco",
+      "provider": "provider[\"registry.terraform.io/hashicorp/aws\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "active_directory_config": [],
+            "alias": "d-9c67b47634",
+            "certificate_based_auth_properties": [
+              {
+                "certificate_authority_arn": "",
+                "status": "DISABLED"
+              }
+            ],
+            "customer_user_name": null,
+            "directory_id": "d-9c67b47634",
+            "directory_name": "lab.fdco.internal",
+            "directory_type": "AD_CONNECTOR",
+            "dns_ip_addresses": [
+              "10.20.1.148",
+              "10.20.2.236"
+            ],
+            "iam_role_id": "arn:aws:iam::520728855677:role/workspaces_DefaultRole",
+            "id": "d-9c67b47634",
+            "ip_group_ids": [],
+            "region": "eu-west-2",
+            "registration_code": "wslhr+W2X7DR",
+            "saml_properties": [
+              {
+                "relay_state_parameter_name": "RelayState",
+                "status": "DISABLED",
+                "user_access_url": ""
+              }
+            ],
+            "self_service_permissions": [
+              {
+                "change_compute_type": false,
+                "increase_volume_size": false,
+                "rebuild_workspace": false,
+                "restart_workspace": true,
+                "switch_running_mode": false
+              }
+            ],
+            "subnet_ids": [
+              "subnet-0db9fd0d56ab62117",
+              "subnet-0ecd4e26442343aed"
+            ],
+            "tags": {
+              "Component": "workspaces",
+              "Name": "fdco-operations-workspaces-directory"
+            },
+            "tags_all": {
+              "Component": "workspaces",
+              "Environment": "lab",
+              "ManagedBy": "Terraform",
+              "Name": "fdco-operations-workspaces-directory",
+              "Owner": "PlatformEngineering",
+              "Project": "fdco-platform-lab"
+            },
+            "tenancy": "SHARED",
+            "user_identity_type": "AWS_DIRECTORY_SERVICE",
+            "workspace_access_properties": [
+              {
+                "access_endpoint_config": [],
+                "device_type_android": "ALLOW",
+                "device_type_chromeos": "ALLOW",
+                "device_type_ios": "ALLOW",
+                "device_type_linux": "DENY",
+                "device_type_osx": "ALLOW",
+                "device_type_web": "DENY",
+                "device_type_windows": "ALLOW",
+                "device_type_zeroclient": "ALLOW"
+              }
+            ],
+            "workspace_creation_properties": [
+              {
+                "custom_security_group_id": "",
+                "default_ou": "",
+                "enable_internet_access": false,
+                "enable_maintenance_mode": true,
+                "user_enabled_as_local_administrator": true
+              }
+            ],
+            "workspace_directory_description": "",
+            "workspace_directory_name": "",
+            "workspace_security_group_id": "sg-0c82bddf6c3c31aff",
+            "workspace_type": "PERSONAL"
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "bnVsbA==",
+          "dependencies": [
+            "aws_directory_service_directory.ad_connector",
+            "aws_directory_service_directory.managed_ad",
+            "aws_iam_role.workspaces_default",
+            "aws_iam_role_policy_attachment.workspaces_self_service",
+            "aws_iam_role_policy_attachment.workspaces_service_access",
+            "aws_subnet.operations_private_a",
+            "aws_subnet.operations_private_b",
+            "aws_vpc.operations",
+            "data.aws_iam_policy_document.workspaces_assume_role"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
+

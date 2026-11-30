@@ -1,0 +1,23 @@
+# k8s-manifest/autoscaler-test.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autoscaler-test
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: autoscaler-test
+  template:
+    metadata:
+      labels:
+        app: autoscaler-test
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          resources:
+            requests:
+              cpu: "700m"
+              memory: "256Mi"
